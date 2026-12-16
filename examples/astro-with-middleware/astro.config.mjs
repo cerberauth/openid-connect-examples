@@ -20,6 +20,7 @@ const getAdapter = async () => {
 export default defineConfig({
   output: 'server',
   adapter: await getAdapter(),
+  session: false,
   env: {
     schema: {
       BETTER_AUTH_SECRET: envField.string({ context: 'server', access: 'secret' }),
