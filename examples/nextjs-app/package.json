@@ -12,6 +12,7 @@
   "dependencies": {
     "@cerberauth/tokens": "^0.4.1",
     "@cerberauth/ui": "^0.2.1",
+    "@plausible-analytics/tracker": "^0.4.7",
     "@tailwindcss/postcss": "^4.3.3",
     "next": "14.2.35",
     "next-auth": "^5.0.0-beta.20",

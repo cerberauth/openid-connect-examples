@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@cerberauth/tokens": "^0.4.1",
+    "@plausible-analytics/tracker": "^0.4.7",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
     "oauth4webapi": "^3.8.6",
