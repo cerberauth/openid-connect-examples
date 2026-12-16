@@ -11,7 +11,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@cerberauth/tokens": "^0.3.1",
+    "@cerberauth/tokens": "^0.4.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
     "oauth4webapi": "^3.8.8",
