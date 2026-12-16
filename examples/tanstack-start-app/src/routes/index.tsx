@@ -13,7 +13,7 @@ function Home() {
   return (
     <div className="bg-surface min-h-screen">
       <main role="main" className="flex flex-col items-center justify-center h-5/6 space-y-8 text-center px-4 py-16 lg:pt-32 md:pt-16 sm:pt-8">
-        <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-fg sm:text-5xl xl:max-w-[43.5rem]">
+        <h1 className="mt-4 text-headline-lg sm:text-display-lg font-bold tracking-display text-fg xl:max-w-[43.5rem]">
           TanStack Start Example using OpenID Connect
         </h1>
         <Card className="max-w-lg">

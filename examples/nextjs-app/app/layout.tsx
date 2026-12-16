@@ -1,14 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter as FontSans } from 'next/font/google'
 import { SessionProvider } from 'next-auth/react'
 import './globals.css'
-
-import { cn } from '@/lib/utils'
-
-const fontSans = FontSans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-})
 
 export const metadata: Metadata = {
   title: 'Next.js Application Example using OpenID Connect',
@@ -22,10 +14,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(
-        "bg-surface min-h-screen font-sans antialiased",
-        fontSans.variable,
-      )}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+      </head>
+      <body className="bg-surface min-h-screen font-sans antialiased">
         <SessionProvider>
           {children}
         </SessionProvider>
