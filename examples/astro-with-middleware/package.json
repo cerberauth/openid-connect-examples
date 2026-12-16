@@ -15,6 +15,7 @@
     "@astrojs/node": "^11.1.6",
     "@astrojs/vercel": "^11.0.11",
     "@cerberauth/tokens": "^0.4.1",
+    "@plausible-analytics/tracker": "^0.4.7",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
     "better-auth": "^1.7.6",

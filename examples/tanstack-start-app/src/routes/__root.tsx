@@ -1,8 +1,9 @@
 /// <reference types="vite/client" />
 import { Outlet, createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 import { AuthProvider } from '~/lib/auth/AuthProvider'
+import { initPlausible } from '~/lib/plausible'
 import appCss from '~/styles.css?url'
 
 export const Route = createRootRoute({
@@ -24,6 +25,11 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  // The tracker relies on browser APIs: effects only run on the client.
+  useEffect(() => {
+    initPlausible()
+  }, [])
+
   return (
     <RootDocument>
       <AuthProvider

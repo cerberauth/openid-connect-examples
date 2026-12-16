@@ -14,6 +14,7 @@
   "dependencies": {
     "@cerberauth/tokens": "^0.4.1",
     "@cerberauth/ui": "^0.2.1",
+    "@plausible-analytics/tracker": "^0.4.7",
     "@tanstack/react-router": "^1.170.33",
     "@tanstack/react-start": "~1.168.50",
     "oauth4webapi": "^3.8.6",
