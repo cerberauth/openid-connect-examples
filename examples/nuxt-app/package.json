@@ -9,7 +9,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@cerberauth/tokens": "^0.4.1",
+    "@cerberauth/tokens": "^0.5.0",
     "@plausible-analytics/tracker": "^0.4.7",
     "nuxt": "^4.5.2",
     "nuxt-auth-utils": "^0.5.30",

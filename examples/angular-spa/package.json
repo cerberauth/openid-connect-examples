@@ -20,7 +20,7 @@
     "@angular/platform-browser": "^18.0.0",
     "@angular/platform-browser-dynamic": "^18.0.0",
     "@angular/router": "^18.0.0",
-    "@cerberauth/tokens": "^0.4.1",
+    "@cerberauth/tokens": "^0.5.0",
     "@plausible-analytics/tracker": "^0.4.7",
     "@tailwindcss/postcss": "^4.3.3",
     "angular-oauth2-oidc": "^17.0.2",
