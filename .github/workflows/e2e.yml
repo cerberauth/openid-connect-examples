@@ -70,6 +70,13 @@ jobs:
             # bare origin to have a trailing slash, so StubIdP must be
             # registered with that exact form.
             post-logout-redirect-uri: http://localhost:4009/
+          # Runs with the Docker Compose file of the example, StubIdP included.
+          - app: react-spa-baffao
+            port: 4010
+            compose: examples/react-spa-baffao/docker-compose.yml
+
+    env:
+      DO_NOT_TRACK: '1'
 
     steps:
       - uses: actions/checkout@v7
@@ -79,6 +86,7 @@ jobs:
       # CLI (same approach as scripts/e2e-start.sh uses locally) instead.
       - name: Start StubIdP
         id: stubidp
+        if: '!matrix.compose'
         run: |
           set -euo pipefail
           ISSUER="http://localhost:${{ matrix.stubidp-port }}"
@@ -135,10 +143,14 @@ jobs:
           path: e2e/playwright-report/
           retention-days: 7
 
+      - name: Stop Compose services
+        if: always() && matrix.compose
+        run: docker compose -f ${{ matrix.compose }} down
+
       - name: Stop app container
-        if: always()
+        if: always() && !matrix.compose
         run: docker stop e2e-app-container && docker rm e2e-app-container
 
       - name: Stop StubIdP
-        if: always()
+        if: always() && !matrix.compose
         run: docker stop stubidp && docker rm stubidp
