@@ -10,7 +10,7 @@ if [ $# -eq 0 ]; then
   echo "==> Starting all apps via docker-compose..."
   docker compose -f "$COMPOSE_FILE" up --build -d
 
-  for port in 4001 4002 4003 4004 4005 4006 4007 4008 4009; do
+  for port in 4001 4002 4003 4004 4005 4006 4007 4008 4009 4010; do
     echo "==> Waiting for app on port $port..."
     timeout 120 sh -c "until curl -sf http://localhost:$port > /dev/null; do sleep 2; done"
     echo "    port $port ready."
@@ -24,11 +24,19 @@ if [ $# -eq 0 ]; then
   exit $?
 fi
 
-APP="${1:?app name required (angular-spa|react-spa|vue-spa|nextjs-app|hono-app|tanstack-start-app|nuxt-app|astro-app|astro-with-middleware)}"
+APP="${1:?app name required (angular-spa|react-spa|vue-spa|nextjs-app|hono-app|tanstack-start-app|nuxt-app|astro-app|astro-with-middleware|react-spa-baffao)}"
 PORT="${2:?port required}"
 OIDC_ISSUER="${3:-}"
 OIDC_CLIENT_ID="${4:-}"
 OIDC_CLIENT_SECRET="${5:-}"
+
+# Baffao and StubIdP are described by the Docker Compose file of the example, ports included.
+if [ "$APP" = "react-spa-baffao" ]; then
+  echo "==> Starting $APP with docker compose..."
+  docker compose -f "$REPO_ROOT/examples/$APP/docker-compose.yml" up --build -d --wait
+  echo "==> $APP ready."
+  exit 0
+fi
 
 case "$APP" in
   angular-spa)

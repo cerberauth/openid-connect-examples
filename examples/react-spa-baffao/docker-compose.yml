@@ -1,0 +1,42 @@
+# Local use only. APP_ORIGIN is the origin the browser is on, for example http://localhost:5173
+# with the Vite dev server.
+services:
+  stubidp-react-spa-baffao:
+    image: ghcr.io/cerberauth/stubidp:latest
+    command: []
+    environment:
+      # A name that the browser resolves to this machine, and Baffao to this container.
+      STUBIDP_ISSUER: http://stubidp.localhost:8490
+      STUBIDP_PORT: "8490"
+      STUBIDP_CLIENT_ID: react-spa-baffao
+      STUBIDP_CLIENT_SECRET: react-spa-baffao-local-secret
+      STUBIDP_REDIRECT_URI: ${APP_ORIGIN:-http://localhost:4010}/baffao/auth/callback
+      STUBIDP_POST_LOGOUT_REDIRECT_URI: ${APP_ORIGIN:-http://localhost:4010}/
+      # No login or consent screen: every authorization request is approved as the default user.
+      STUBIDP_SKIP_PROMPT: "true"
+      STUBIDP_DEFAULT_USER: '{"sub":"alice","email":"alice@example.com","name":"Alice"}'
+    ports:
+      - "127.0.0.1:8490:8490"
+    networks:
+      default:
+        aliases:
+          - stubidp.localhost
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8490/.well-known/openid-configuration', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  react-spa-baffao:
+    build: .
+    environment:
+      BAFFAO_CLIENT_SECRET: react-spa-baffao-local-secret
+      BAFFAO__OAUTH__REDIRECT_URI: ${APP_ORIGIN:-http://localhost:4010}/baffao/auth/callback
+      BAFFAO__OAUTH__POST_LOGOUT_REDIRECT_URI: ${APP_ORIGIN:-http://localhost:4010}/
+      # Set it to 1 to opt out of the anonymous usage analytics of Baffao.
+      DO_NOT_TRACK:
+    ports:
+      - "127.0.0.1:4010:3000"
+    depends_on:
+      stubidp-react-spa-baffao:
+        condition: service_healthy

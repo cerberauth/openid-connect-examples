@@ -7,6 +7,10 @@ name: openid-connect-e2e
 # Note: nextjs-app, hono-app, nuxt-app, and astro-with-middleware use network_mode: host (Linux only).
 # On macOS/Windows Docker Desktop, those apps may not work correctly.
 
+include:
+  # Baffao and its StubIdP, as described by the example.
+  - examples/react-spa-baffao/docker-compose.yml
+
 services:
   stubidp-angular:
     image: ghcr.io/cerberauth/stubidp:latest

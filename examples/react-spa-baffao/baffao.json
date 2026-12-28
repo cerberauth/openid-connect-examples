@@ -1,0 +1,27 @@
+{
+  "mode": "bff",
+  "dev_mode": true,
+  "oauth": {
+    "issuer": "http://stubidp.localhost:8490",
+    "client_id": "react-spa-baffao",
+    "redirect_uri": "http://localhost:4010/baffao/auth/callback",
+    "post_logout_redirect_uri": "http://localhost:4010/",
+    "rp_initiated_logout": true,
+    "scopes": ["openid", "email", "offline_access"],
+    "extra_authorization_params": { "prompt": "consent" }
+  },
+  "session": {
+    "cookie_name": "baffao-session",
+    "transaction_cookie_name": "baffao-login",
+    "secure": false
+  },
+  "proxy": {
+    "routes": [
+      { "prefix": "/userinfo", "upstream": "http://stubidp.localhost:8490/me", "methods": ["GET"] }
+    ]
+  },
+  "static_files": {
+    "path": "/srv/app",
+    "content_security_policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  }
+}

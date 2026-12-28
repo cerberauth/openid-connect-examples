@@ -74,5 +74,13 @@ export default defineConfig({
         baseURL: 'http://localhost:4009',
       },
     },
+
+    {
+      name: 'react-spa-baffao',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:4010',
+      },
+    },
   ],
 })
